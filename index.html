@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evita Espressobar — Oslos kaffe siden 1997 | Brugata 17</title>
+  <meta name="description" content="Evita Espressobar i Brugata 17, Oslo. En av byens aller første lokale kafeer — kaffe, hjemmelagde kaker, sandwicher, salater og acai bowls siden 1997.">
+
+  <!-- Foto: Unsplash (unsplash.com/license — fri bruk, også kommersielt).
+       Bildene ligger lokalt i images/ og bør erstattes med egne bilder av kafeen. -->
+  <link rel="preload" href="images/hero.jpg" as="image" fetchpriority="high">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    // Progressive enhancement-flagg: lar CSS skjule seksjoner før innfading.
+    // Uten JS beholder .reveal-seksjonene sin synlige standardtilstand.
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#hjem">Hopp til innhold</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="site-header" id="header">
+    <nav class="nav container" aria-label="Hovedmeny">
+      <a href="#hjem" class="logo">Evita <span>Espressobar</span></a>
+
+      <button class="hamburger" id="hamburger" aria-label="Åpne meny" aria-expanded="false" aria-controls="nav-menu">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#hjem" class="nav-link">Hjem</a></li>
+        <li><a href="#meny" class="nav-link">Meny</a></li>
+        <li><a href="#om-oss" class="nav-link">Om oss</a></li>
+        <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hjem">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="hero-eyebrow">Brugata 17 · Oslo</p>
+        <h1 class="hero-title">Evita Espressobar</h1>
+        <p class="hero-tagline">Oslos kaffe siden 1997</p>
+        <a href="#meny" class="btn btn-primary">Se menyen</a>
+      </div>
+    </section>
+
+    <!-- ============ TRUST-BAR ============ -->
+    <section class="trust-bar" aria-label="Nøkkeltall">
+      <div class="container trust-inner">
+        <div class="trust-item">
+          <span class="trust-value">4,7 <span class="star" aria-hidden="true">★</span></span>
+          <span class="trust-label">Gjennomsnittlig vurdering</span>
+        </div>
+        <span class="trust-divider" aria-hidden="true"></span>
+        <div class="trust-item">
+          <span class="trust-value">707</span>
+          <span class="trust-label">Google-anmeldelser</span>
+        </div>
+        <span class="trust-divider" aria-hidden="true"></span>
+        <div class="trust-item">
+          <span class="trust-value">1997</span>
+          <span class="trust-label">Vi har servert siden</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENY ============ -->
+    <section class="section reveal" id="meny">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Menyen vår</p>
+          <h2 class="section-title">Kaffe, mat og kaker</h2>
+          <p class="section-intro">
+            Alt lages fra bunnen av, hver dag. Kaffen brenner vi ferskt, kakene bakes på huset, og
+            sandwichene fylles med det beste vi finner. Regn med 100–200 kr per person.
+          </p>
+        </header>
+
+        <div class="filters" id="filters" role="group" aria-label="Filtrer menyen etter kategori">
+          <button type="button" class="filter-btn is-active" data-filter="alle" aria-pressed="true">Alle</button>
+          <button type="button" class="filter-btn" data-filter="kaffe" aria-pressed="false">Kaffe</button>
+          <button type="button" class="filter-btn" data-filter="mat" aria-pressed="false">Mat</button>
+          <button type="button" class="filter-btn" data-filter="kaker" aria-pressed="false">Kaker</button>
+          <button type="button" class="filter-btn" data-filter="butikk" aria-pressed="false">Bønner &amp; utstyr</button>
+        </div>
+
+        <ul class="menu-grid" id="menu-grid">
+
+          <li class="menu-card" data-category="mat">
+            <div class="menu-card-media">
+              <span class="badge">Bestselger</span>
+              <img src="images/spicy-tuna.jpg"
+                   alt="Sandwich med avokado, spirer og salat på grovt brød" loading="lazy" width="800" height="500">
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">Spicy Tuna Avocado</h3>
+              <p class="menu-card-desc">Vår mest solgte sandwich. Krydret tunfisk, moden avokado, syltet rødløk og friske urter.</p>
+              <p class="menu-card-price">139 kr</p>
+            </div>
+          </li>
+
+          <li class="menu-card" data-category="kaffe">
+            <div class="menu-card-media">
+              <img src="images/espresso.jpg"
+                   alt="Espresso som trekkes ned i et lite glass på espressomaskinen" loading="lazy" width="800" height="500">
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">Espresso</h3>
+              <p class="menu-card-desc">Ferskbrente bønner trukket på klassisk vis. Fyldig, rund og med lang ettersmak.</p>
+              <p class="menu-card-price">35 kr</p>
+            </div>
+          </li>
+
+          <li class="menu-card" data-category="kaffe">
+            <div class="menu-card-media">
+              <img src="images/cappuccino.jpg"
+                   alt="Cappuccino med hjerteformet latte art i brun kopp på trebord" loading="lazy" width="800" height="500">
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">Cappuccino</h3>
+              <p class="menu-card-desc">Silkemyk melkeskum over dobbel espresso. Baristaenes favoritt til morgenen.</p>
+              <p class="menu-card-price">49 kr</p>
+            </div>
+          </li>
+
+          <li class="menu-card" data-category="kaffe">
+            <div class="menu-card-media">
+              <img src="images/flat-white.jpg"
+                   alt="Flat white med latte art, sett ovenfra på et lag kaffebønner" loading="lazy" width="800" height="500">
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">Flat White</h3>
+              <p class="menu-card-desc">Tettere melk, mer kaffe. For deg som vil kjenne bønnen tydelig.</p>
+              <p class="menu-card-price">52 kr</p>
+            </div>
+          </li>
+
+          <li class="menu-card" data-category="kaffe">
+            <div class="menu-card-media">
+              <img src="images/filterkaffe.jpg"
+                   alt="Filterkaffe brygget i glasskanne, med håndkvern ved siden av" loading="lazy" width="800" height="500">
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">Filterkaffe</h3>
+              <p class="menu-card-desc">Dagens brygg på ferskbrente bønner. Lys, klar og aromatisk.</p>
+              <p class="menu-card-price">39 kr</p>
+            </div>
+          </li>
+
+          <li class="menu-card" data-category="mat">
+            <div class="menu-card-media">
+              <img src="images/vegansk-sandwich.jpg"
+                   alt="Vegansk ciabatta fylt med grillede grønnsaker og ruccola" loading="lazy" width="800" height="500">
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">Vegansk sandwich</h3>
+              <p class="menu-card-desc">Hummus, grillede grønnsaker, spinat og urteolje på surdeig. Helt plantebasert.</p>
+              <p class="menu-card-price">129 kr</p>
+            </div>
+          </li>
+
+          <li class="menu-card" data-category="mat">
+            <div class="menu-card-media">
+              <img src="images/acai.jpg"
+                   alt="Acai bowl toppet med jordbær, bringebær, blåbær, banan og granola" loading="lazy" width="800" height="500">
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">Acai bowl</h3>
+              <p class="menu-card-desc">Frossen acai toppet med friske bær, banan, granola og kokos.</p>
+              <p class="menu-card-price">145 kr</p>
+            </div>
+          </li>
+
+          <li class="menu-card" data-category="mat">
+            <div class="menu-card-media">
+              <img src="images/salat.jpg"
+                   alt="Salatbolle med avokado, kikerter, tomat, søtpotet og rødkål" loading="lazy" width="800" height="500">
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">Dagens salat</h3>
+              <p class="menu-card-desc">Sesongens grønnsaker, frø og dressing laget på huset. Spør oss om dagens variant.</p>
+              <p class="menu-card-price">135 kr</p>
+            </div>
+          </li>
+
+          <li class="menu-card" data-category="mat">
+            <div class="menu-card-media">
+              <img src="images/havregrot.jpg"
+                   alt="Havregrøt servert med bringebær, mandler og eplebåter" loading="lazy" width="800" height="500">
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">Vegansk havregrøt</h3>
+              <p class="menu-card-desc">Kokt på havremelk og servert med bær, nøtter og en skje lønnesirup.</p>
+              <p class="menu-card-price">89 kr</p>
+            </div>
+          </li>
+
+          <li class="menu-card" data-category="kaker">
+            <div class="menu-card-media">
+              <img src="images/raa-kake.jpg"
+                   alt="Kakestykke med lys krem og blåbærtopping på tallerken" loading="lazy" width="800" height="500">
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">Rå kake</h3>
+              <p class="menu-card-desc">Nøttebunn, cashewkrem og bær. Uten gluten, uten raffinert sukker, uten kompromiss.</p>
+              <p class="menu-card-price">75 kr</p>
+            </div>
+          </li>
+
+          <li class="menu-card" data-category="kaker">
+            <div class="menu-card-media">
+              <img src="images/gulrotkake.jpg"
+                   alt="Stykke gulrotkake i tre lag med ostekrem og valnøtt på toppen" loading="lazy" width="800" height="500">
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">Gulrotkake</h3>
+              <p class="menu-card-desc">Saftig, krydret og toppet med ostekrem. Bakt om morgenen, borte om ettermiddagen.</p>
+              <p class="menu-card-price">69 kr</p>
+            </div>
+          </li>
+
+          <li class="menu-card" data-category="kaker">
+            <div class="menu-card-media">
+              <img src="images/sjokoladekake.jpg"
+                   alt="Stykke mørk sjokoladekake i flere lag på hvit tallerken" loading="lazy" width="800" height="500">
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">Sjokoladekake</h3>
+              <p class="menu-card-desc">Mørk, klissete og hjemmelaget. Følger kaffen som hånd i hanske.</p>
+              <p class="menu-card-price">69 kr</p>
+            </div>
+          </li>
+
+          <li class="menu-card" data-category="butikk">
+            <div class="menu-card-media">
+              <img src="images/kaffebonner.jpg"
+                   alt="Ferskbrente kaffebønner i jutesekk med en kaffeskje" loading="lazy" width="800" height="500">
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">Ferskbrente bønner</h3>
+              <p class="menu-card-desc">Ta med kafeen hjem. Hele bønner, eller kvernet på stedet akkurat slik du vil ha dem.</p>
+              <p class="menu-card-price">Fra 189 kr</p>
+            </div>
+          </li>
+
+          <li class="menu-card" data-category="butikk">
+            <div class="menu-card-media">
+              <img src="images/kaffeutstyr.jpg"
+                   alt="Klassisk kaffekvern i tre og messing på et bord" loading="lazy" width="800" height="500">
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">Kaffeutstyr</h3>
+              <p class="menu-card-desc">Kverner, presskanner, filterholdere og vekter — utvalgt av baristaene våre.</p>
+              <p class="menu-card-price">Varierer</p>
+            </div>
+          </li>
+
+        </ul>
+
+        <p class="menu-empty" id="menu-empty" hidden>Ingen produkter i denne kategorien.</p>
+      </div>
+    </section>
+
+    <!-- ============ OM OSS ============ -->
+    <section class="section section-alt reveal" id="om-oss">
+      <div class="container about-grid">
+        <div class="about-media">
+          <img src="images/about.jpg"
+               alt="Barista heller melk i en kopp og lager latte art" loading="lazy" width="800" height="980">
+        </div>
+
+        <div class="about-text">
+          <p class="eyebrow">Om oss</p>
+          <h2 class="section-title">Én av Oslos aller første</h2>
+          <p>
+            Da vi åpnet dørene i Brugata i 1997, fantes det knapt en espressobar i Oslo. Vi var blant de
+            aller første — og vi står fortsatt bak den samme disken, med de samme prinsippene.
+          </p>
+          <p>
+            Over 25 år senere måles vi på nøyaktig det samme: en kopp kaffe som er verdt å komme tilbake for.
+            Baristaene våre er lidenskapelig opptatt av håndverket, og alt vi serverer er laget med kjærlighet —
+            fra de rå kakene og de hjemmelagde sandwichene til bønnene vi brenner ferskt.
+          </p>
+          <p>
+            Stikk innom for en rask espresso, eller bli sittende en hel ettermiddag. Begge deler er like velkomment.
+          </p>
+
+          <dl class="about-stats">
+            <div class="about-stat">
+              <dt>25+</dt>
+              <dd>år i Brugata</dd>
+            </div>
+            <div class="about-stat">
+              <dt>4,7★</dt>
+              <dd>av 707 anmeldelser</dd>
+            </div>
+            <div class="about-stat">
+              <dt>100%</dt>
+              <dd>laget på huset</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ANMELDELSER ============ -->
+    <section class="section reveal" id="anmeldelser" aria-label="Anmeldelser">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Anmeldelser</p>
+          <h2 class="section-title">Det gjestene sier</h2>
+        </header>
+
+        <div class="carousel" id="carousel">
+          <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Forrige anmeldelse" aria-controls="carousel-track">
+            <span aria-hidden="true">&#8249;</span>
+          </button>
+
+          <div class="carousel-track" id="carousel-track" aria-live="polite">
+            <figure class="review-card is-active" data-slide="0">
+              <p class="review-stars"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5 av 5 stjerner</span></p>
+              <blockquote>
+                <p>«Byens beste cappuccino, uten tvil. Har gått hit siden studietiden, og kvaliteten har aldri sviktet. Baristaene husker til og med hva jeg pleier å bestille.»</p>
+              </blockquote>
+              <figcaption>
+                <span class="review-name">Marte L.</span>
+                <span class="review-meta">Google-anmeldelse</span>
+              </figcaption>
+            </figure>
+
+            <figure class="review-card" data-slide="1">
+              <p class="review-stars"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5 av 5 stjerner</span></p>
+              <blockquote>
+                <p>«Spicy Tuna Avocado er grunnen til at jeg tar omveien via Brugata. Ferske råvarer, hyggelig pris og en atmosfære som får deg til å bli sittende.»</p>
+              </blockquote>
+              <figcaption>
+                <span class="review-name">Jonas B.</span>
+                <span class="review-meta">Google-anmeldelse</span>
+              </figcaption>
+            </figure>
+
+            <figure class="review-card" data-slide="2">
+              <p class="review-stars"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5 av 5 stjerner</span></p>
+              <blockquote>
+                <p>«En ekte lokal perle. De rå kakene er fantastiske, og som veganer finner jeg alltid noe godt her. Kjøpte med meg bønner hjem — like gode i egen kvern.»</p>
+              </blockquote>
+              <figcaption>
+                <span class="review-name">Sara K.</span>
+                <span class="review-meta">Google-anmeldelse</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <button type="button" class="carousel-btn" id="carousel-next" aria-label="Neste anmeldelse" aria-controls="carousel-track">
+            <span aria-hidden="true">&#8250;</span>
+          </button>
+        </div>
+
+        <div class="carousel-dots" id="carousel-dots">
+          <button type="button" class="dot is-active" data-slide="0" aria-label="Vis anmeldelse 1"></button>
+          <button type="button" class="dot" data-slide="1" aria-label="Vis anmeldelse 2"></button>
+          <button type="button" class="dot" data-slide="2" aria-label="Vis anmeldelse 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section class="section section-alt reveal" id="kontakt">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Kontakt</p>
+          <h2 class="section-title">Stikk innom Brugata 17</h2>
+          <p class="section-intro">
+            Vi er her fra tidlig morgen til kveld. Har du et spørsmål, en bestilling eller en god idé —
+            send oss noen ord.
+          </p>
+        </header>
+
+        <div class="contact-grid">
+
+          <div class="contact-form-wrap">
+            <h3 class="contact-heading">Send oss en melding</h3>
+
+            <!-- TODO: bytt ut e-postadressen under med kafeens egen. Formsubmit sender en
+                 aktiverings-e-post ved første innsending; før det mottas ingen meldinger. -->
+            <form class="contact-form" action="https://formsubmit.co/post@evitaespressobar.no" method="POST">
+              <input type="hidden" name="_subject" value="Ny henvendelse fra nettsiden">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
+              <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <div class="field">
+                <label for="navn">Navn</label>
+                <input type="text" id="navn" name="navn" placeholder="Ditt navn" autocomplete="name" required>
+              </div>
+
+              <div class="field">
+                <label for="epost">E-post</label>
+                <input type="email" id="epost" name="epost" placeholder="din@epost.no" autocomplete="email" required>
+              </div>
+
+              <div class="field">
+                <label for="melding">Melding</label>
+                <textarea id="melding" name="melding" rows="5" placeholder="Hva kan vi hjelpe deg med?" required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Send melding</button>
+            </form>
+          </div>
+
+          <div class="contact-info">
+            <div class="info-block">
+              <h3 class="contact-heading">Besøk oss</h3>
+              <address class="info-address">
+                Evita Espressobar<br>
+                Brugata 17<br>
+                0186 Oslo
+              </address>
+              <p class="info-phone"><a href="tel:+4793257343">93 25 73 43</a></p>
+            </div>
+
+            <div class="info-block">
+              <h3 class="contact-heading">
+                <span>Åpningstider</span>
+                <span class="open-status" id="open-status" hidden></span>
+              </h3>
+
+              <table class="hours">
+                <caption class="visually-hidden">Åpningstider for Evita Espressobar</caption>
+                <tbody>
+                  <tr data-day="1"><th scope="row">Mandag</th><td>07:00–18:00</td></tr>
+                  <tr data-day="2"><th scope="row">Tirsdag</th><td>07:00–18:00</td></tr>
+                  <tr data-day="3"><th scope="row">Onsdag</th><td>07:00–18:00</td></tr>
+                  <tr data-day="4"><th scope="row">Torsdag</th><td>07:00–18:00</td></tr>
+                  <tr data-day="5"><th scope="row">Fredag</th><td>07:00–18:00</td></tr>
+                  <tr data-day="6"><th scope="row">Lørdag</th><td>09:00–18:00</td></tr>
+                  <tr data-day="0"><th scope="row">Søndag</th><td>09:00–18:00</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="map">
+          <iframe
+            title="Kart som viser Evita Espressobar i Brugata 17, 0186 Oslo"
+            src="https://www.google.com/maps?q=Brugata+17,+0186+Oslo&output=embed"
+            width="600" height="450" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="logo logo-footer">Evita <span>Espressobar</span></p>
+        <p class="footer-tagline">Oslos kaffe siden 1997</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Finn oss</h2>
+        <p>Brugata 17, 0186 Oslo</p>
+        <p><a href="tel:+4793257343">93 25 73 43</a></p>
+        <p>Man–fre 07–18 · Lør–søn 09–18</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-heading">Følg oss</h2>
+        <a class="social-link" href="https://www.instagram.com/evitabrugata/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 2.2c-3.1 0-3.5 0-4.7.1-.9 0-1.4.2-1.7.3-.4.2-.7.4-1 .7-.3.3-.5.6-.7 1-.1.3-.3.8-.3 1.7-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 .9.2 1.4.3 1.7.2.4.4.7.7 1 .3.3.6.5 1 .7.3.1.8.3 1.7.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c.9 0 1.4-.2 1.7-.3.4-.2.7-.4 1-.7.3-.3.5-.6.7-1 .1-.3.3-.8.3-1.7.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-.9-.2-1.4-.3-1.7-.2-.4-.4-.7-.7-1-.3-.3-.6-.5-1-.7-.3-.1-.8-.3-1.7-.3-1.2-.1-1.6-.1-4.7-.1z"/>
+            <path fill="currentColor" d="M12 15.3a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm0-8.4a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm6.5-.2a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/>
+          </svg>
+          <span>@evitabrugata</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 1997–<span id="year">2026</span> Evita Espressobar. Alle rettigheter forbeholdt.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
