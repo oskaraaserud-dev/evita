@@ -11,6 +11,15 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Sikkerhetsnett: .reveal-seksjonene ligger på opacity 0 så lenge JS er aktivt.
+  // Kræsjer skriptet, skal innholdet vises igjen framfor å bli stående usynlig.
+  window.addEventListener("error", function () {
+    var hidden = document.querySelectorAll(".reveal:not(.visible)");
+    Array.prototype.forEach.call(hidden, function (el) {
+      el.classList.add("visible");
+    });
+  });
+
   var header = document.getElementById("header");
   var hamburger = document.getElementById("hamburger");
   var navMenu = document.getElementById("nav-menu");
@@ -136,7 +145,11 @@
           revealObserver.unobserve(entry.target);
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
+      // threshold må være 0: en seksjon som er høyere enn viewporten kan aldri
+      // få en stor nok synlig andel til å utløse en terskel som 0.12. Menyen er
+      // ~6400 px på mobil, så maks synlig andel der er ca. 10 % — med terskel
+      // ville seksjonen aldri blitt fadet inn, og innholdet blitt stående usynlig.
+      { threshold: 0, rootMargin: "0px 0px -80px 0px" }
     );
 
     reveals.forEach(function (el) {
